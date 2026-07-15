@@ -1,0 +1,235 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="container py-5">
+
+<div class="text-center mb-5">
+
+<h1 class="fw-bold text-info">
+Model Performance
+</h1>
+
+<p class="lead">
+Performance analysis of the Word Level Sign Language Recognition System
+</p>
+
+</div>
+
+<!-- Performance Cards -->
+
+<div class="row g-4">
+
+<div class="col-md-3">
+<div class="dashboard-card">
+<h2>ResNet50</h2>
+<p>Deep Learning Model</p>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="dashboard-card">
+<h2>262</h2>
+<p>Word Classes</p>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="dashboard-card">
+<h2>224×224</h2>
+<p>Input Image Size</p>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="dashboard-card">
+<h2>MediaPipe</h2>
+<p>Hand Detection</p>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- Dataset -->
+
+<section class="container py-5">
+
+<div class="feature-card">
+
+<h2 class="text-info mb-4">
+Dataset Information
+</h2>
+
+<table class="table table-dark table-bordered">
+
+<tr>
+<th>Total Classes</th>
+<td>262 Words</td>
+</tr>
+
+<tr>
+<th>Input Size</th>
+<td>224 × 224 RGB</td>
+</tr>
+
+<tr>
+<th>Model</th>
+<td>ResNet50</td>
+</tr>
+
+<tr>
+<th>Framework</th>
+<td>PyTorch</td>
+</tr>
+
+<tr>
+<th>Hand Detection</th>
+<td>MediaPipe</td>
+</tr>
+
+<tr>
+<th>Deployment</th>
+<td>Flask</td>
+</tr>
+
+</table>
+
+</div>
+
+</section>
+
+<!-- Pipeline -->
+
+<section class="container py-5">
+
+<div class="feature-card">
+
+<h2 class="text-info mb-4">
+
+Prediction Pipeline
+
+</h2>
+
+<div class="workflow-box">
+
+📹 Camera
+
+<span>➜</span>
+
+✋ Hand Detection
+
+<span>➜</span>
+
+🖼 Image Crop
+
+<span>➜</span>
+
+🧠 ResNet50
+
+<span>➜</span>
+
+📝 Prediction
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Features -->
+
+<section class="container py-5">
+
+<h2 class="text-center text-info mb-5">
+
+System Highlights
+
+</h2>
+
+<div class="row g-4">
+
+<div class="col-md-4">
+
+<div class="feature-card">
+
+<h3>⚡ Real-Time</h3>
+
+<p>
+
+Instant webcam prediction using OpenCV.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="feature-card">
+
+<h3>🤖 Deep Learning</h3>
+
+<p>
+
+ResNet50 architecture trained using PyTorch.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="feature-card">
+
+<h3>🌐 Web Application</h3>
+
+<p>
+
+Integrated into a Flask-based responsive website.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Future Scope -->
+
+<section class="container py-5">
+
+<div class="feature-card">
+
+<h2 class="text-info">
+
+Future Scope
+
+</h2>
+
+<ul class="mt-4">
+
+<li>Increase dataset size for better accuracy.</li>
+
+<li>Support sentence-level sign language recognition.</li>
+
+<li>Deploy on cloud for public access.</li>
+
+<li>Develop Android and iOS applications.</li>
+
+<li>Add multilingual speech synthesis.</li>
+
+</ul>
+
+</div>
+
+</section>
+
+{% endblock %}

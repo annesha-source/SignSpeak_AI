@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="container py-5">
+
+<div class="text-center mb-5">
+
+<h1 class="fw-bold text-info">
+
+System Workflow
+
+</h1>
+
+<p class="lead">
+
+How SignSpeak AI recognizes word-level sign language
+
+</p>
+
+</div>
+
+<div class="row g-4">
+
+<div class="col-md-4">
+
+<div class="feature-card">
+
+<h1>🎥</h1>
+
+<h4>1. Live Webcam</h4>
+
+<p>
+The webcam captures a continuous live video stream from the user.
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="feature-card">
+
+<h1>🖼️</h1>
+
+<h4>2. Frame Extraction</h4>
+
+<p>
+Each video is divided into individual image frames using OpenCV.
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="feature-card">
+
+<h1>✋</h1>
+
+<h4>3. Hand Detection</h4>
+
+<p>
+MediaPipe detects the hand landmarks and crops the hand region.
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="feature-card">
+
+<h1>🧠</h1>
+
+<h4>4. Image Preprocessing</h4>
+
+<p>
+The cropped hand image is resized to 224×224 and normalized before prediction.
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="feature-card">
+
+<h1>🤖</h1>
+
+<h4>5. Deep Learning Model</h4>
+
+<p>
+A ResNet50 model trained using PyTorch predicts the corresponding sign language word.
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="feature-card">
+
+<h1>💬</h1>
+
+<h4>6. Output</h4>
+
+<p>
+The predicted word and confidence score are displayed instantly on the website.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="container py-5">
+
+<h2 class="text-center text-info mb-5">
+
+Complete AI Pipeline
+
+</h2>
+
+<div class="workflow-box">
+
+🎥 Camera
+
+<span>➜</span>
+
+🖼️ Frames
+
+<span>➜</span>
+
+✋ Hand Detection
+
+<span>➜</span>
+
+🧠 Preprocessing
+
+<span>➜</span>
+
+🤖 ResNet50
+
+<span>➜</span>
+
+📝 Prediction
+
+<span>➜</span>
+
+🌐 Website
+
+</div>
+
+</section>
+
+<section class="container py-5">
+
+<div class="feature-card">
+
+<h2 class="text-info">
+
+Workflow Summary
+
+</h2>
+
+<p class="mt-3">
+
+The system captures live video through a webcam. OpenCV extracts frames from the
+video, while MediaPipe detects the hand and isolates the region of interest.
+The cropped hand image is resized and normalized before being passed to a
+ResNet50 deep learning model. Finally, the model predicts the sign language
+word, and the website displays the predicted word along with its confidence
+score in real time.
+
+</p>
+
+</div>
+
+</section>
+
+{% endblock %}

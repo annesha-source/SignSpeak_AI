@@ -1,0 +1,222 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="container py-5">
+
+<div class="text-center mb-5">
+
+<h1 class="fw-bold text-info">
+
+About SignSpeak AI
+
+</h1>
+
+<p class="lead">
+
+An AI-powered Word Level Sign Language Recognition System
+
+</p>
+
+</div>
+
+<div class="row align-items-center">
+
+<div class="col-lg-6">
+
+<img
+src="{{ url_for('static', filename='images/hero.png') }}"
+class="img-fluid rounded">
+
+</div>
+
+<div class="col-lg-6">
+
+<div class="feature-card">
+
+<h3 class="text-info">
+
+Project Overview
+
+</h3>
+
+<p>
+
+SignSpeak AI is a deep learning-based web application developed to recognize
+word-level sign language in real time using a webcam. The system detects the
+hand using MediaPipe, extracts the hand region, and classifies the gesture
+using a ResNet50 model trained with PyTorch.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="container py-5">
+
+<h2 class="text-center text-info mb-5">
+
+Project Objectives
+
+</h2>
+
+<div class="row g-4">
+
+<div class="col-md-4">
+
+<div class="feature-card">
+
+<h4>🤟 Accessibility</h4>
+
+<p>
+
+Reduce communication barriers for people using sign language.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="feature-card">
+
+<h4>⚡ Real-Time AI</h4>
+
+<p>
+
+Recognize sign language instantly from a live webcam.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="feature-card">
+
+<h4>🌐 Web Based</h4>
+
+<p>
+
+Provide an easy-to-use browser application without installing software.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="container py-5">
+
+<h2 class="text-center text-info mb-5">
+
+Technology Stack
+
+</h2>
+
+<div class="row g-4">
+
+<div class="col-md-3">
+<div class="dashboard-card">
+<h3>Python</h3>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="dashboard-card">
+<h3>OpenCV</h3>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="dashboard-card">
+<h3>MediaPipe</h3>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="dashboard-card">
+<h3>PyTorch</h3>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<section class="container py-5">
+
+<h2 class="text-center text-info mb-5">
+
+Project Statistics
+
+</h2>
+
+<div class="row g-4">
+
+<div class="col-md-3">
+
+<div class="dashboard-card">
+
+<h1>262+</h1>
+
+<p>Word Classes</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="dashboard-card">
+
+<h1>50</h1>
+
+<p>ResNet Layers</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="dashboard-card">
+
+<h1>AI</h1>
+
+<p>Deep Learning</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="dashboard-card">
+
+<h1>Live</h1>
+
+<p>Prediction</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+{% endblock %}

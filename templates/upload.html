@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="container py-5">
+
+<h1 class="text-center mb-5">
+Upload Image
+</h1>
+
+<div class="feature-card">
+
+<form method="POST" enctype="multipart/form-data">
+
+<input
+class="form-control mb-3"
+type="file"
+name="image"
+required>
+
+<button
+class="btn-main">
+
+Predict
+
+</button>
+
+</form>
+
+{% if image_path %}
+
+<hr>
+
+<h3>Uploaded Image</h3>
+
+<img
+src="/{{ image_path }}"
+class="img-fluid rounded">
+
+<br><br>
+
+<h3>
+
+Prediction :
+
+{{ prediction }}
+
+</h3>
+
+<h4>
+
+Confidence :
+
+{{ confidence }} %
+
+</h4>
+
+{% endif %}
+
+</div>
+
+</section>
+
+{% endblock %}

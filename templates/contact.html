@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="container py-5">
+
+<div class="text-center mb-5">
+
+<h1 class="fw-bold text-info">
+Developer Information
+</h1>
+
+<p class="lead">
+Final Year B.Tech Project
+</p>
+
+</div>
+
+<div class="row justify-content-center">
+
+<div class="col-lg-8">
+
+<div class="feature-card text-center">
+
+<img
+src="{{ url_for('static', filename='images/profile.jpg') }}"
+class="rounded-circle mb-4"
+width="180"
+height="180"
+style="object-fit:cover; object-position:center;">
+
+<h2>Annesha Ghosh</h2>
+
+<h5 class="text-info">
+B.Tech Student
+</h5>
+
+<hr>
+
+<p>
+<strong>Project Title:</strong><br>
+Word Level Sign Language Recognition using Deep Learning
+</p>
+
+<p>
+<strong>Department:</strong><br>
+Computer Science & Engineering (AI & ML)
+</p>
+
+<p>
+<strong>College:</strong><br>
+Your College Name
+</p>
+
+<p>
+<strong>Technologies Used</strong>
+</p>
+
+<div class="row text-center mt-4">
+
+<div class="col-3">
+<i class="fa-brands fa-python fa-2x text-info"></i>
+<p>Python</p>
+</div>
+
+<div class="col-3">
+<i class="fa-solid fa-brain fa-2x text-info"></i>
+<p>PyTorch</p>
+</div>
+
+<div class="col-3">
+<i class="fa-solid fa-camera fa-2x text-info"></i>
+<p>OpenCV</p>
+</div>
+
+<div class="col-3">
+<i class="fa-solid fa-hand fa-2x text-info"></i>
+<p>MediaPipe</p>
+</div>
+
+</div>
+
+<hr>
+
+<h5 class="text-info mb-3">
+Connect With Me
+</h5>
+
+<div class="d-grid gap-3">
+
+<a
+href="https://github.com/annesha-source"
+target="_blank"
+class="btn btn-dark">
+
+<i class="fab fa-github"></i>
+
+GitHub
+</a>
+
+<a
+href="https://www.linkedin.com/in/annesha-ghosh-587542334/"
+target="_blank"
+class="btn btn-primary">
+
+<i class="fab fa-linkedin"></i>
+
+LinkedIn
+</a>
+
+<a
+href="mailto:gannesha09@gmail.com"
+class="btn btn-success">
+
+<i class="fa-solid fa-envelope"></i>
+
+gannesha09@gmail.com
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="container py-5">
+
+<div class="text-center mb-5">
+
+<h1 class="fw-bold text-info">
+Experimental Results
+</h1>
+
+<p class="lead">
+Performance and observations of the AI Sign Language Recognition System
+</p>
+
+</div>
+
+<!-- Project Statistics -->
+
+<div class="row g-4">
+
+<div class="col-md-3">
+<div class="dashboard-card">
+<h1>262</h1>
+<p>Word Classes</p>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="dashboard-card">
+<h1>ResNet50</h1>
+<p>AI Model</p>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="dashboard-card">
+<h1>224×224</h1>
+<p>Input Size</p>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="dashboard-card">
+<h1>Live</h1>
+<p>Prediction</p>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- Sample Images -->
+
+<section class="container py-5">
+
+<h2 class="text-center text-info mb-5">
+
+Sample Dataset
+
+</h2>
+
+<div class="row g-4">
+
+<div class="col-md-4">
+
+<img src="{{ url_for('static', filename='images/sample1.jpg') }}"
+class="img-fluid rounded">
+
+</div>
+
+<div class="col-md-4">
+
+<img src="{{ url_for('static', filename='images/sample2.jpg') }}"
+class="img-fluid rounded">
+
+</div>
+
+<div class="col-md-4">
+
+<img src="{{ url_for('static', filename='images/sample3.jpg') }}"
+class="img-fluid rounded">
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Model Architecture -->
+
+<section class="container py-5">
+
+<div class="feature-card">
+
+<h2 class="text-info">
+
+Model Architecture
+
+</h2>
+
+<ul class="mt-4">
+
+<li>ResNet50 Deep Learning Model</li>
+
+<li>Transfer Learning using PyTorch</li>
+
+<li>Input Image Size: 224 × 224 RGB</li>
+
+<li>Softmax Output Layer</li>
+
+<li>262 Word Classes</li>
+
+</ul>
+
+</div>
+
+</section>
+
+<!-- Observations -->
+
+<section class="container py-5">
+
+<div class="feature-card">
+
+<h2 class="text-info">
+
+Key Observations
+
+</h2>
+
+<ul class="mt-4">
+
+<li>MediaPipe accurately detects hand landmarks.</li>
+
+<li>Real-time webcam streaming is integrated with Flask.</li>
+
+<li>Prediction quality depends on lighting, hand position, and dataset diversity.</li>
+
+<li>The model performs better when the hand is centered and clearly visible.</li>
+
+<li>The system demonstrates the feasibility of AI-assisted sign language recognition.</li>
+
+</ul>
+
+</div>
+
+</section>
+
+<!-- Future Improvements -->
+
+<section class="container py-5">
+
+<div class="feature-card">
+
+<h2 class="text-info">
+
+Future Improvements
+
+</h2>
+
+<ul class="mt-4">
+
+<li>Increase dataset size for higher accuracy.</li>
+
+<li>Support sentence-level recognition.</li>
+
+<li>Deploy as a cloud-based application.</li>
+
+<li>Develop Android and iOS versions.</li>
+
+<li>Add multilingual speech and text output.</li>
+
+</ul>
+
+</div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container py-5">
+
+<h1 class="text-center mb-5 fw-bold">
+
+🤖 Live AI Sign Language Recognition
+
+</h1>
+
+<div class="row">
+
+<!-- Webcam -->
+
+<div class="col-lg-8">
+
+<div class="feature-card">
+
+<img
+src="{{ url_for('video_feed') }}"
+class="img-fluid rounded w-100">
+
+</div>
+
+</div>
+
+<!-- Prediction Panel -->
+
+<div class="col-lg-4">
+
+<div class="feature-card mb-4">
+
+<h4 class="text-info">
+
+Current Prediction
+
+</h4>
+
+<h1 id="word">
+
+Waiting...
+
+</h1>
+
+<hr>
+
+<h5>
+
+Confidence
+
+</h5>
+
+<div class="progress" style="height:25px;">
+
+<div
+id="confidenceBar"
+class="progress-bar bg-success"
+style="width:0%">
+
+0%
+
+</div>
+
+</div>
+
+</div>
+
+<div class="feature-card mb-4">
+
+<h4 class="text-info">
+
+AI Status
+
+</h4>
+
+<h2 id="status">
+
+🟢 ACTIVE
+
+</h2>
+
+</div>
+
+<div class="feature-card">
+
+<h4 class="text-info">
+
+Current Time
+
+</h4>
+
+<h3 id="clock">
+
+00:00:00
+
+</h3>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function updatePrediction(){
+
+fetch("/prediction")
+
+.then(res=>res.json())
+
+.then(data=>{
+
+document.getElementById("word").innerHTML=data.word;
+
+document.getElementById("confidenceBar").style.width=data.confidence+"%";
+
+document.getElementById("confidenceBar").innerHTML=data.confidence+"%";
+
+});
+
+}
+
+setInterval(updatePrediction,300);
+
+function updateClock(){
+
+const now=new Date();
+
+document.getElementById("clock").innerHTML=now.toLocaleTimeString();
+
+}
+
+setInterval(updateClock,1000);
+
+updateClock();
+
+</script>
+
+{% endblock %}
