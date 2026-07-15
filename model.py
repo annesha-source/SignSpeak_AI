@@ -6,33 +6,73 @@ import torch.nn as nn
 from torchvision import models, transforms
 from PIL import Image
 
-# -----------------------------
-# Base paths
-# -----------------------------
+# =====================================
+# Base Directory
+# =====================================
+
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
 MODEL_PATH = os.path.join(BASE_DIR, "models", "best_model.pth")
 CLASS_PATH = os.path.join(BASE_DIR, "models", "classes.json")
 
-# -----------------------------
+print("====================================")
+print("MODEL PATH :", MODEL_PATH)
+print("CLASS PATH :", CLASS_PATH)
+print("====================================")
+
+# =====================================
+# Check Files
+# =====================================
+
+if not os.path.exists(MODEL_PATH):
+    raise FileNotFoundError(
+        f"Model file not found:\n{MODEL_PATH}"
+    )
+
+if not os.path.exists(CLASS_PATH):
+    raise FileNotFoundError(
+        f"classes.json not found:\n{CLASS_PATH}"
+    )
+
+# =====================================
 # Device
-# -----------------------------
-device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+# =====================================
 
-# -----------------------------
-# Load class names
-# -----------------------------
-with open(CLASS_PATH, "r") as f:
-    class_names = json.load(f)
+device = torch.device(
+    "cuda" if torch.cuda.is_available() else "cpu"
+)
 
-# -----------------------------
-# Load model
-# -----------------------------
+print("Using Device :", device)
+
+# =====================================
+# Load Class Names
+# =====================================
+
+with open(CLASS_PATH, "r", encoding="utf-8") as f:
+
+    content = f.read().strip()
+
+    if content == "":
+        raise ValueError("classes.json is empty!")
+
+    class_names = json.loads(content)
+
+print(f"Loaded {len(class_names)} Classes")
+
+# =====================================
+# Build Model
+# =====================================
+
 model = models.resnet50(weights=None)
 
 model.fc = nn.Linear(
     model.fc.in_features,
     len(class_names)
 )
+
+# =====================================
+# Load Weights
+# =====================================
 
 model.load_state_dict(
     torch.load(
@@ -44,53 +84,55 @@ model.load_state_dict(
 model.to(device)
 model.eval()
 
-print("✅ AI Model Loaded")
+print("AI Model Loaded Successfully")
 
-# -----------------------------
+# =====================================
 # Image Transform
-# -----------------------------
+# =====================================
+
 transform = transforms.Compose([
-    transforms.Resize((224,224)),
+
+    transforms.Resize((224, 224)),
+
     transforms.ToTensor(),
+
     transforms.Normalize(
-        [0.485,0.456,0.406],
-        [0.229,0.224,0.225]
+
+        [0.485, 0.456, 0.406],
+
+        [0.229, 0.224, 0.225]
+
     )
+
 ])
 
-# -----------------------------
-# Prediction Function
-# -----------------------------
+# =====================================
+# Prediction
+# =====================================
+
 def predict(frame):
 
     image = Image.fromarray(frame)
 
-    image = transform(image).unsqueeze(0).to(device)
-    print("predict() called")
+    image = transform(image)
+
+    image = image.unsqueeze(0).to(device)
 
     with torch.no_grad():
 
         output = model(image)
 
-        probs = torch.softmax(output,1)
+        probabilities = torch.softmax(output, dim=1)
 
-        confidence,pred = torch.max(probs,1)
-        print("Predicted:", class_names[pred.item()])
-        print("Confidence:", confidence.item() * 100)
+        confidence, prediction = torch.max(
+            probabilities,
+            dim=1
+        )
 
-        print("-----------------------------")
-
-        top5 = torch.topk(probs, 5)
-
-        for score, idx in zip(top5.values[0], top5.indices[0]):
-            print(class_names[idx.item()], round(score.item()*100,2))
-
-        print("-----------------------------")
-
-    word = class_names[pred.item()]
+    word = class_names[prediction.item()]
 
     confidence = round(
-        confidence.item()*100,
+        confidence.item() * 100,
         2
     )
 

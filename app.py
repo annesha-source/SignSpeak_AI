@@ -1,13 +1,17 @@
-from flask import Flask, render_template, Response, jsonify
+from flask import Flask, render_template, request, jsonify
+import cv2
+import numpy as np
 import traceback
+import os
 
-from camera import generate_frames
-import camera
-
-print("Import finished")
+from model import predict
+from hand_detector import detect_hand, crop_hand
 
 app = Flask(__name__)
 
+# ==========================
+# Home
+# ==========================
 
 @app.route("/")
 def home():
@@ -29,6 +33,11 @@ def performance():
     return render_template("performance.html")
 
 
+@app.route("/results")
+def results():
+    return render_template("results.html")
+
+
 @app.route("/contact")
 def contact():
     return render_template("contact.html")
@@ -39,37 +48,109 @@ def demo():
     return render_template("demo.html")
 
 
-@app.route("/video_feed")
-def video_feed():
+# ==========================
+# AI Prediction API
+# ==========================
 
-    print("video_feed route called")
-
+@app.route("/predict", methods=["POST"])
+def predict_api():
+    print("========== PREDICT REQUEST ==========")
     try:
-        return Response(
-            generate_frames(),
-            mimetype="multipart/x-mixed-replace; boundary=frame"
+
+        if "frame" not in request.files:
+            return jsonify({
+                "word": "No Frame",
+                "confidence": 0
+            })
+
+        file = request.files["frame"]
+
+        img = np.frombuffer(
+            file.read(),
+            np.uint8
         )
-    except Exception as e:
-        print("VIDEO FEED ERROR")
+
+        frame = cv2.imdecode(
+            img,
+            cv2.IMREAD_COLOR
+        )
+
+        if frame is None:
+            return jsonify({
+                "word": "Invalid Frame",
+                "confidence": 0
+            })
+
+        # -----------------------------
+        # Hand Detection
+        # -----------------------------
+
+        results = detect_hand(frame)
+
+        hand = crop_hand(frame, results)
+
+        if hand is None:
+
+            return jsonify({
+                "word": "No Hand",
+                "confidence": 0
+            })
+
+        # -----------------------------
+        # Prediction
+        # -----------------------------
+
+        rgb = cv2.cvtColor(
+            hand,
+            cv2.COLOR_BGR2RGB
+        )
+
+        word, confidence = predict(rgb)
+
+        return jsonify({
+
+            "word": word,
+
+            "confidence": confidence
+
+        })
+
+    except Exception:
+
         traceback.print_exc()
-        return str(e), 500
+
+        return jsonify({
+
+            "word": "Error",
+
+            "confidence": 0
+
+        })
 
 
-@app.route("/prediction")
-def prediction():
-
-    return jsonify({
-        "word": camera.latest_prediction,
-        "confidence": camera.latest_confidence
-    })
+# ==========================
+# 404
+# ==========================
 
 @app.errorhandler(404)
 def page_not_found(e):
     return render_template("404.html"), 404
-@app.route("/results")
-def results():
-    return render_template("results.html")
+
+
+# ==========================
+# Main
+# ==========================
 
 if __name__ == "__main__":
-    print("Flask Started")
-    app.run(host="127.0.0.1", port=5000, debug=True)
+
+    print("================================")
+    print("SignSpeak AI Started")
+    print("================================")
+
+    port = int(os.environ.get("PORT", 5000))
+
+    app.run(
+        host="0.0.0.0",
+        port=port,
+        debug=True
+    )

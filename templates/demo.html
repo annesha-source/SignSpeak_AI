@@ -4,140 +4,204 @@
 
 <div class="container py-5">
 
-<h1 class="text-center mb-5 fw-bold">
+    <h1 class="text-center mb-5">
+        🤟 Live AI Sign Language Recognition
+    </h1>
 
-🤖 Live AI Sign Language Recognition
+    <div class="row g-4">
 
-</h1>
+        <!-- Webcam -->
+        <div class="col-lg-8">
 
-<div class="row">
+            <div class="feature-card text-center">
 
-<!-- Webcam -->
+                <video
+                    id="video"
+                    autoplay
+                    playsinline
+                    muted
+                    class="img-fluid rounded border"
+                    style="width:100%; max-height:600px;">
+                </video>
 
-<div class="col-lg-8">
+                <canvas
+                    id="canvas"
+                    style="display:none;">
+                </canvas>
 
-<div class="feature-card">
+            </div>
 
-<img
-src="{{ url_for('video_feed') }}"
-class="img-fluid rounded w-100">
+        </div>
 
-</div>
+        <!-- Prediction -->
+        <div class="col-lg-4">
 
-</div>
+            <div class="feature-card text-center">
 
-<!-- Prediction Panel -->
+                <h3 class="mb-3">
+                    Prediction
+                </h3>
 
-<div class="col-lg-4">
+                <h1
+                    id="word"
+                    class="display-4 text-info">
+                    Waiting...
+                </h1>
 
-<div class="feature-card mb-4">
+                <h3
+                    id="confidence">
+                    0%
+                </h3>
 
-<h4 class="text-info">
+                <div class="progress mt-4" style="height:25px;">
 
-Current Prediction
+                    <div
+                        id="progressBar"
+                        class="progress-bar progress-bar-striped progress-bar-animated bg-info"
+                        style="width:0%">
+                    </div>
 
-</h4>
+                </div>
 
-<h1 id="word">
+                <hr>
 
-Waiting...
+                <small
+                    id="status"
+                    class="text-success">
+                    Initializing...
+                </small>
 
-</h1>
+            </div>
 
-<hr>
+        </div>
 
-<h5>
-
-Confidence
-
-</h5>
-
-<div class="progress" style="height:25px;">
-
-<div
-id="confidenceBar"
-class="progress-bar bg-success"
-style="width:0%">
-
-0%
-
-</div>
-
-</div>
-
-</div>
-
-<div class="feature-card mb-4">
-
-<h4 class="text-info">
-
-AI Status
-
-</h4>
-
-<h2 id="status">
-
-🟢 ACTIVE
-
-</h2>
-
-</div>
-
-<div class="feature-card">
-
-<h4 class="text-info">
-
-Current Time
-
-</h4>
-
-<h3 id="clock">
-
-00:00:00
-
-</h3>
-
-</div>
-
-</div>
-
-</div>
+    </div>
 
 </div>
 
 <script>
 
-function updatePrediction(){
+const video = document.getElementById("video");
+const canvas = document.getElementById("canvas");
+const statusText = document.getElementById("status");
 
-fetch("/prediction")
+const word = document.getElementById("word");
+const confidence = document.getElementById("confidence");
+const progressBar = document.getElementById("progressBar");
 
-.then(res=>res.json())
+let sending = false;
 
-.then(data=>{
+console.log("SignSpeak AI Loaded");
 
-document.getElementById("word").innerHTML=data.word;
+navigator.mediaDevices.getUserMedia({
+    video: true
+})
 
-document.getElementById("confidenceBar").style.width=data.confidence+"%";
+.then(stream => {
 
-document.getElementById("confidenceBar").innerHTML=data.confidence+"%";
+    video.srcObject = stream;
+
+    video.onloadedmetadata = () => {
+
+        video.play();
+
+        console.log("Camera Ready");
+
+        statusText.innerHTML = "Camera Connected";
+
+        setInterval(sendFrame, 500);
+
+    };
+
+})
+
+.catch(error => {
+
+    console.error(error);
+
+    statusText.innerHTML = "Camera Permission Denied";
 
 });
 
+async function sendFrame(){
+
+    console.log("sendFrame()");
+
+    if(sending)
+        return;
+
+    if(video.videoWidth===0 || video.videoHeight===0)
+        return;
+
+    sending = true;
+
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+
+    const ctx = canvas.getContext("2d");
+
+    ctx.drawImage(
+        video,
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+    canvas.toBlob(async(blob)=>{
+
+        if(!blob){
+
+            sending = false;
+            return;
+
+        }
+
+        const formData = new FormData();
+
+        formData.append(
+            "frame",
+            blob,
+            "frame.jpg"
+        );
+
+        try{
+
+            const response = await fetch("/predict",{
+
+                method:"POST",
+
+                body:formData
+
+            });
+
+            const data = await response.json();
+
+            console.log(data);
+
+            word.innerHTML = data.word;
+
+            confidence.innerHTML = data.confidence + "%";
+
+            progressBar.style.width = data.confidence + "%";
+
+            statusText.innerHTML = "Prediction Running";
+
+        }
+
+        catch(err){
+
+            console.error(err);
+
+            statusText.innerHTML = "Prediction Error";
+
+        }
+
+        sending = false;
+
+    },"image/jpeg",0.9);
+
 }
-
-setInterval(updatePrediction,300);
-
-function updateClock(){
-
-const now=new Date();
-
-document.getElementById("clock").innerHTML=now.toLocaleTimeString();
-
-}
-
-setInterval(updateClock,1000);
-
-updateClock();
 
 </script>
 
